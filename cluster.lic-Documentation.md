@@ -1,13 +1,13 @@
 # Cluster System Documentation
 
 ## Table of Contents
-1. [[Overview](https://github.com/elanthia-online/scripts/wiki/_new#overview)](#overview)
-2. [[Setup](https://github.com/elanthia-online/scripts/wiki/_new#setup)](#setup)
-3. [[Communication Patterns](https://github.com/elanthia-online/scripts/wiki/_new#communication-patterns)](#communication-patterns)
-4. [[Contracts System](https://github.com/elanthia-online/scripts/wiki/_new#contracts-system)](#contracts-system)
-5. [[Registry (Key-Value Storage)](https://github.com/elanthia-online/scripts/wiki/_new#registry-key-value-storage)](#registry-key-value-storage)
-6. [[Complete Examples](https://github.com/elanthia-online/scripts/wiki/_new#complete-examples)](#complete-examples)
-7. [[Best Practices](https://github.com/elanthia-online/scripts/wiki/_new#best-practices)](#best-practices)
+1. [Overview](https://github.com/elanthia-online/scripts/wiki/_new#overview)
+2. [Setup](https://github.com/elanthia-online/scripts/wiki/_new#setup)
+3. [Communication Patterns](https://github.com/elanthia-online/scripts/wiki/_new#communication-patterns)
+4. [Contracts System](https://github.com/elanthia-online/scripts/wiki/_new#contracts-system)
+5. [Registry (Key-Value Storage)](https://github.com/elanthia-online/scripts/wiki/_new#registry-key-value-storage)
+6. [Complete Examples](https://github.com/elanthia-online/scripts/wiki/_new#complete-examples)
+7. [Best Practices](https://github.com/elanthia-online/scripts/wiki/_new#best-practices)
 
 ---
 
