@@ -13,6 +13,8 @@
 
 ## Overview
 
+This documentation was created by Claude.AI. There may be slight nuances of code that may need adjusting due to this. Please feel free to update the wiki to adjust for this if errors found.
+
 The Cluster system enables distributed communication between multiple Lich5 scripts running on different characters using Redis pub/sub. This allows characters to coordinate actions, share information, and collaborate on tasks.
 
 ### Key Features
