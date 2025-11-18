@@ -32,7 +32,9 @@ The Cluster system enables distributed communication between multiple Lich5 scri
 
 You need to first have a redis server you are going to connect to, either self hosted or in the cloud. This documentation does not cover that, there's plenty of resources on the internet to assist with how to host a redis server locally or pay to use an online one.
 
-You will need to also have the `redis` and `connection_pool` Ruby gems installed on your local machine you are looking to run cluster.lic from. To do so, open a terminal and install them via:
+You will need to also have the `redis` and `connection_pool` Ruby gems installed on your local machine you are looking to run cluster.lic from. Currently the `connection_pool` gem is not utilized, but may be updated in the near future to assist with thread safety, resource management, and performance.
+
+To install these gems, open a terminal and install them via:
 ```bash
 gem install redis connection_pool
 ```
