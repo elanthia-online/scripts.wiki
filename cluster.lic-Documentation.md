@@ -106,7 +106,7 @@ Send a message to a **specific character**.
 
 ```ruby
 # Send to specific character
-Cluster.cast('Nisugi', channel: :command, val: '?')
+Cluster.cast('John', channel: :command, val: '?')
 
 # More complex example
 Cluster.cast(Settings[:force_skinner], 
@@ -146,16 +146,16 @@ Send a message and **wait for a response**.
 
 ```ruby
 # Send request and wait for response (blocks)
-response = Cluster.request('Nisugi', channel: :ready_to_move)
+response = Cluster.request('John', channel: :ready_to_move)
 
 if response.ready
-  echo "Nisugi is ready!"
+  echo "John is ready!"
 else
-  echo "Nisugi is not ready"
+  echo "John is not ready"
 end
 
 # With custom timeout (default is 5 seconds)
-response = Cluster.request('Nisugi', 
+response = Cluster.request('John', 
   channel: :ready_to_move,
   timeout: 10
 )
@@ -170,7 +170,7 @@ end
 
 ```ruby
 # Start request in background
-req_thread = Cluster.async_request('Nisugi', channel: :ready_to_move)
+req_thread = Cluster.async_request('John', channel: :ready_to_move)
 
 # Do other stuff...
 do_something_else()
@@ -183,7 +183,7 @@ response = req_thread.value
 
 ```ruby
 # Request from multiple characters at once
-characters = ['Nisugi', 'Ondreian', 'Luxelle']
+characters = ['John', 'Paul', 'Ringo']
 responses = Cluster.map(characters, channel: :ready_to_move)
 
 responses.each do |resp|
@@ -261,7 +261,7 @@ Contracts.on_contract(:poisoned, {
   # Called if you win the contract
   contract_win: -> req {
     echo "Casting Unpoison on #{req.from}"
-    Spell[114].cast(Player[req.from])
+    Spell[114].cast(req.from)
   }
 })
 ```
@@ -276,7 +276,7 @@ Contracts.collect_bids(:poisoned,
 
 # With minimum bid requirement
 Contracts.collect_bids(:heal_me,
-  valid_bidders: ['Nisugi', 'Ondreian', 'Luxelle'],
+  valid_bidders: ['John', 'Paul', 'Ringo'],
   min_bid: 0.5
 ) do |contract|
   # This block runs if no valid bids received
@@ -480,7 +480,7 @@ end
 Cluster.broadcast(:start_hunt, area: 'trolls')
 
 # Leader checks readiness
-party = ['Nisugi', 'Ondreian', 'Luxelle']
+party = ['John', 'Paul', 'Ringo']
 statuses = Cluster.map(party, channel: :hunt_ready)
 
 all_ready = statuses.all? { |s| !s.is_a?(Exception) && s.ready }
@@ -626,8 +626,8 @@ Cluster.broadcast(:update_skinners,
 
 ```ruby
 # Check who's connected before sending
-if Cluster.connected.include?('Nisugi')
-  Cluster.cast('Nisugi', channel: :command, val: 'inv')
+if Cluster.connected.include?('John')
+  Cluster.cast('John', channel: :command, val: 'inv')
 end
 
 # Get connected characters minus yourself
@@ -641,12 +641,12 @@ connected_in_room = room_pcs & Cluster.connected
 
 ```ruby
 # Always check request responses
-response = Cluster.request('Nisugi', channel: :stats)
+response = Cluster.request('John', channel: :stats)
 
 if response.is_a?(Exception)
   echo "Request failed: #{response.message}"
 elsif response.is_a?(TimeoutError)
-  echo "Request timed out - is Nisugi connected?"
+  echo "Request timed out - is John connected?"
 else
   echo "Stats: #{response.inspect}"
 end
@@ -694,12 +694,12 @@ Contracts.on_contract(:task, {
 
 ```ruby
 # Use appropriate timeouts for different operations
-quick = Cluster.request('Nisugi', 
+quick = Cluster.request('John', 
   channel: :simple_check, 
   timeout: 2
 )
 
-complex = Cluster.request('Nisugi',
+complex = Cluster.request('John',
   channel: :complex_task,
   timeout: 30
 )
@@ -744,7 +744,7 @@ end
 ;e echo Cluster.connected.inspect
 
 # Check if specific character is alive
-;e echo Cluster.alive?('Nisugi')
+;e echo Cluster.alive?('John')
 ```
 
 ### Test Communication
@@ -754,10 +754,10 @@ end
 ;e Cluster.broadcast(:test, message: 'hello')
 
 # Test cast
-;e Cluster.cast('Nisugi', channel: :test, data: 123)
+;e Cluster.cast('John', channel: :test, data: 123)
 
 # Test request
-;e p Cluster.request('Nisugi', channel: :test)
+;e p Cluster.request('John', channel: :test)
 ```
 
 ---
